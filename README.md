@@ -38,6 +38,8 @@ Cloud infrastructure workstream for a medium-sized food distributor's direct-to-
 
 ## How to Deploy (Unit 3 network stack)
 
+> **Status:** Planned. These commands will not work until `templates/network.yaml` is added in Unit 3.
+
 1. Configure the AWS CLI with credentials for the team account.
 2. Validate the template:
    `aws cloudformation validate-template --template-body file://templates/network.yaml`
