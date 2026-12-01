@@ -38,7 +38,7 @@ Cloud infrastructure workstream for a medium-sized food distributor's direct-to-
 
 ## How to Deploy (Unit 3 network stack)
 
-> **Status:** Planned. These commands will not work until `templates/network.yaml` is added in Unit 3.
+> **Status:** The template is ready in `templates/network.yaml` and passes cfn-lint. Do not deploy until the team confirms the AWS account, region (us-west-2), and budget. The NAT Gateway costs money while it exists, so delete the stack when finished.
 
 1. Configure the AWS CLI with credentials for the team account.
 2. Validate the template:
