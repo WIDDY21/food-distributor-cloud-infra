@@ -6,12 +6,12 @@ Cloud infrastructure workstream for a medium-sized food distributor's direct-to-
 
 | Name | Role |
 |---|---|
-| [Toryn] | Infrastructure lead |
-| [Toryn] | Project manager |
-| [Toryn] | Application lead |
-| [Toryn] | Database lead |
-| [Toryn] | Security and DevOps lead |
-| [Toryn] | Test lead |
+| Toryn | Infrastructure lead |
+| Toryn | Project manager |
+| Toryn | Application lead |
+| Toryn | Database lead |
+| Toryn | Security and DevOps lead |
+| Toryn | Test lead |
 
 ## Architecture Summary
 
