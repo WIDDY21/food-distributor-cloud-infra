@@ -15,7 +15,7 @@ Cloud infrastructure workstream for a medium-sized food distributor's direct-to-
 
 ## Architecture Summary
 
-- Provider: AWS, Region us-west-2
+- Provider: AWS, Region us-east-2
 - One VPC (10.0.0.0/16) across two Availability Zones
 - Public subnets: Application Load Balancer and NAT Gateway
 - Private app subnets: EC2 Auto Scaling group
@@ -38,7 +38,7 @@ Cloud infrastructure workstream for a medium-sized food distributor's direct-to-
 
 ## How to Deploy (Unit 3 network stack)
 
-> **Status:** The template is ready in `templates/network.yaml` and passes cfn-lint. Do not deploy until the team confirms the AWS account, region (us-west-2), and budget. The NAT Gateway costs money while it exists, so delete the stack when finished.
+> **Status:** The template is ready in `templates/network.yaml` and passes cfn-lint. Do not deploy until the team confirms the AWS account, region (us-east-2), and budget. The NAT Gateway costs money while it exists, so delete the stack when finished.
 
 1. Configure the AWS CLI with credentials for the team account.
 2. Validate the template:
