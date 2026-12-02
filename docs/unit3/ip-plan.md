@@ -2,8 +2,8 @@
 
 **VPC name:** fd-dev-vpc  
 **VPC CIDR:** 10.0.0.0/16  
-**Region:** us-west-2  
-**Availability Zones:** us-west-2a, us-west-2b
+**Region:** us-east-2  
+**Availability Zones:** us-east-2a, us-east-2b
 
 | Subnet name | Tier | AZ | CIDR | Usable IPs | Route to 0.0.0.0/0 | Hosts |
 |---|---|---|---|---|---|---|
