@@ -1,0 +1,65 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Food distributor data stack - private encrypted Multi-AZ RDS PostgreSQL
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, test, prod]
+  DbSubnetIds:
+    Type: List<AWS::EC2::Subnet::Id>
+  DbSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+  DbInstanceClass:
+    Type: String
+    Default: db.t4g.micro
+  DbName:
+    Type: String
+    Default: fooddist
+  DbMasterUsername:
+    Type: String
+    Default: fdadmin
+
+Resources:
+  DbSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Private DB subnets in two AZs
+      SubnetIds: !Ref DbSubnetIds
+      Tags:
+        - Key: Name
+          Value: !Sub fd-${Environment}-db-subnets
+
+  Database:
+    Type: AWS::RDS::DBInstance
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      DBInstanceIdentifier: !Sub fd-${Environment}-postgres
+      Engine: postgres
+      DBInstanceClass: !Ref DbInstanceClass
+      AllocatedStorage: 20
+      StorageType: gp3
+      StorageEncrypted: true
+      MultiAZ: true
+      PubliclyAccessible: false
+      DBName: !Ref DbName
+      MasterUsername: !Ref DbMasterUsername
+      ManageMasterUserPassword: true
+      DBSubnetGroupName: !Ref DbSubnetGroup
+      VPCSecurityGroups:
+        - !Ref DbSecurityGroupId
+      BackupRetentionPeriod: 7
+      DeletionProtection: false
+      AutoMinorVersionUpgrade: true
+      Tags:
+        - Key: Name
+          Value: !Sub fd-${Environment}-postgres
+
+Outputs:
+  DbEndpoint:
+    Value: !GetAtt Database.Endpoint.Address
+  DbPort:
+    Value: !GetAtt Database.Endpoint.Port
+  DbSecretArn:
+    Value: !GetAtt Database.MasterUserSecret.SecretArn

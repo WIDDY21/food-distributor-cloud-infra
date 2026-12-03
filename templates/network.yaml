@@ -241,3 +241,9 @@ Outputs:
     Value: !Join [',', [!Ref AppSubnetA, !Ref AppSubnetB]]
   DbSubnetIds:
     Value: !Join [',', [!Ref DbSubnetA, !Ref DbSubnetB]]
+  AlbSecurityGroupId:
+    Value: !Ref AlbSecurityGroup
+  AppSecurityGroupId:
+    Value: !Ref AppSecurityGroup
+  DbSecurityGroupId:
+    Value: !Ref DbSecurityGroup
