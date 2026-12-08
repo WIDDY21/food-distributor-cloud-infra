@@ -63,3 +63,5 @@ Outputs:
     Value: !GetAtt Database.Endpoint.Port
   DbSecretArn:
     Value: !GetAtt Database.MasterUserSecret.SecretArn
+    Export:
+      Name: !Sub '${AWS::StackName}-DbSecretArn'
