@@ -47,6 +47,13 @@ Resources:
                   - secretsmanager:DescribeSecret
                 Resource: !ImportValue
                   Fn::Sub: '${DataStackName}-DbSecretArn'
+              - Effect: Allow
+                Action: kms:Decrypt
+                Resource: !ImportValue
+                  Fn::Sub: '${DataStackName}-DataKeyArn'
+                Condition:
+                  StringEquals:
+                    kms:ViaService: !Sub secretsmanager.${AWS::Region}.amazonaws.com
   InstanceProfile:
     Type: AWS::IAM::InstanceProfile
     Properties:
