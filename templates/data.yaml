@@ -30,6 +30,31 @@ Resources:
         - Key: Name
           Value: !Sub fd-${Environment}-db-subnets
 
+  DataKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: !Sub fd-${Environment} data key for RDS storage and managed DB secret
+      EnableKeyRotation: true
+      PendingWindowInDays: 7
+      KeyPolicy:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: EnableAccountAccess
+            Effect: Allow
+            Principal:
+              AWS: !Sub arn:aws:iam::${AWS::AccountId}:root
+            Action: kms:*
+            Resource: '*'
+      Tags:
+        - Key: Name
+          Value: !Sub fd-${Environment}-data-key
+
+  DataKeyAlias:
+    Type: AWS::KMS::Alias
+    Properties:
+      AliasName: !Sub alias/fd-${Environment}-data-key
+      TargetKeyId: !Ref DataKey
+
   Database:
     Type: AWS::RDS::DBInstance
     DeletionPolicy: Delete
@@ -41,11 +66,14 @@ Resources:
       AllocatedStorage: 20
       StorageType: gp3
       StorageEncrypted: true
+      KmsKeyId: !GetAtt DataKey.Arn
       MultiAZ: true
       PubliclyAccessible: false
       DBName: !Ref DbName
       MasterUsername: !Ref DbMasterUsername
       ManageMasterUserPassword: true
+      MasterUserSecret:
+        KmsKeyId: !GetAtt DataKey.Arn
       DBSubnetGroupName: !Ref DbSubnetGroup
       VPCSecurityGroups:
         - !Ref DbSecurityGroupId
@@ -63,3 +91,9 @@ Outputs:
     Value: !GetAtt Database.Endpoint.Port
   DbSecretArn:
     Value: !GetAtt Database.MasterUserSecret.SecretArn
+    Export:
+      Name: !Sub '${AWS::StackName}-DbSecretArn'
+  DataKeyArn:
+    Value: !GetAtt DataKey.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-DataKeyArn'
