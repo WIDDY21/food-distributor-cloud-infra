@@ -157,3 +157,5 @@ Resources:
 Outputs:
   AlbDnsName:
     Value: !GetAtt Alb.DNSName
+  AlbArn:
+    Value: !Ref Alb
