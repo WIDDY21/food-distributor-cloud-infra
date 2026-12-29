@@ -1,0 +1,46 @@
+name: deploy
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: fd-deploy
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install cfn-lint
+      - run: cfn-lint templates/*.yaml bootstrap/*.yaml
+      - run: bash -n scripts/deploy.sh && bash -n tests/smoke.sh
+
+  deploy:
+    needs: validate
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::524065749535:role/fd-github-deploy
+          aws-region: us-east-2
+      - name: Deploy stacks
+        env:
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+        run: ./scripts/deploy.sh
+      - name: Smoke test
+        run: ./tests/smoke.sh
