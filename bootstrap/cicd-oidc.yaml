@@ -33,6 +33,8 @@ Resources:
                 token.actions.githubusercontent.com:sub:
                   - !Sub repo:${GitHubRepo}:ref:refs/heads/main
                   - !Sub repo:${GitHubRepo}:ref:refs/tags/v*
+                  - repo:WIDDY21@84620596/food-distributor-cloud-infra@1478685382:ref:refs/heads/main
+                  - repo:WIDDY21@84620596/food-distributor-cloud-infra@1478685382:ref:refs/tags/v*
       Policies:
         - PolicyName: fd-deploy
           PolicyDocument:
